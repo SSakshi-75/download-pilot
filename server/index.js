@@ -35,8 +35,16 @@
     app.use(cors({ 
       origin: function (origin, callback) {
         console.log("CORS Request Origin:", origin);
-        // Allow all origins for local development to avoid issues
-        callback(null, true);
+        const allowedOrigins = [
+          "http://localhost:5173", 
+          "https://stream-engine-pink.vercel.app"
+        ];
+        // Allow extension requests (origin is often null or chrome-extension://)
+        if (!origin || origin.startsWith('chrome-extension://') || allowedOrigins.includes(origin)) {
+          callback(null, true);
+        } else {
+          callback(new Error("Not allowed by CORS"));
+        }
       },
       credentials: true 
     }));
