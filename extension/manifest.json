@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Video Downloader",
+  "version": "1.0.0",
+  "description": "An IDM-like Chrome Extension that automatically detects YouTube videos and displays a floating Download button.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "notifications"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://youtube.com/*",
+    "http://localhost:5000/*"
+  ],
+  "background": {
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*", "*://youtube.com/*", "*://*.youtu.be/*"],
+      "css": ["styles/overlay.css", "styles/progress.css"],
+      "js": ["content/bundle.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "utils/*",
+        "content/*"
+      ],
+      "matches": ["*://*.youtube.com/*", "*://youtube.com/*", "*://*.youtu.be/*"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  }
+}

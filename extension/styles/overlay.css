@@ -1,0 +1,159 @@
+/* styles/overlay.css */
+
+.svd-overlay-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(20, 20, 20, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-family: 'Roboto', 'Arial', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease-in-out;
+  opacity: 0;
+  animation: svdFadeIn 0.3s forwards;
+  user-select: none;
+}
+
+.svd-overlay-button:hover {
+  background: rgba(30, 30, 30, 0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes svdFadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+.svd-overlay-icon {
+  font-size: 10px;
+  transition: transform 0.2s;
+}
+
+.svd-overlay-button:hover .svd-overlay-icon {
+  transform: translateY(2px);
+}
+
+/* Quality Menu Dropdown */
+.svd-dropdown-menu {
+  position: absolute;
+  background: rgba(20, 20, 20, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 6px 0;
+  min-width: 150px;
+  z-index: 9999999;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+  animation: svdFadeIn 0.2s forwards;
+}
+
+.svd-dropdown-item {
+  padding: 8px 16px;
+  color: #fff;
+  font-family: 'Roboto', 'Arial', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.svd-dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Toasts */
+.svd-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  padding: 12px 24px;
+  border-radius: 24px;
+  font-family: 'Roboto', 'Arial', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  z-index: 99999999;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  animation: svdSlideUp 0.3s forwards;
+}
+
+.svd-toast-success {
+  background: #10b981;
+}
+
+.svd-toast-error {
+  background: #ef4444;
+}
+
+.svd-toast-hide {
+  animation: svdSlideDown 0.3s forwards;
+}
+
+@keyframes svdSlideUp {
+  to {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes svdSlideDown {
+  to {
+    transform: translateX(-50%) translateY(100px);
+  }
+}
+
+/* Thumbnail Button Styles */
+.svd-thumbnail-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 99;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: all 0.2s ease;
+  pointer-events: none;
+}
+
+ytd-thumbnail:hover .svd-thumbnail-btn,
+.ytp-videowall-still:hover .svd-thumbnail-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.svd-thumbnail-btn:hover {
+  background: rgba(139, 92, 246, 0.9);
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+}
+
+.svd-thumbnail-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}

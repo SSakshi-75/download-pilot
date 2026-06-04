@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* No custom variables needed, we use proper Tailwind @theme semantics */
+}
+
+.dark {
+  /* Native Tailwind dark mode handles this now */
+}
+
+@theme {
+  /* BRAND COLORS FOR LIGHT MODE (Fresh White & Slate/Navy) */
+  --color-brand-bg: #F4F6F4;
+  --color-brand-card: #FFFFFF;
+  --color-brand-border: #E5E7EB;
+  --color-brand-border-light: #F3F4F6;
+  --color-brand-purple: #0F172A; /* Used for headings & primary text */
+  --color-brand-purple-hover: #1E293B;
+  --color-brand-purple-muted: #64748B;
+  --color-brand-purple-light: #94A3B8;
+  --color-brand-green: #82C91E; /* Primary fresh green from image */
+  --color-brand-green-hover: #74B81A;
+  --color-brand-orange: #FF8A00;
+}
+
+/* Custom React Toastify Theme Overrides */
+:root {
+  --toastify-color-success: #82C91E; /* Green from the theme */
+  --toastify-color-error: #FF6B6B;
+  --toastify-color-info: #4AC1FA; /* Blue from the theme */
+  --toastify-text-color-light: #0F172A; /* Dark navy text on toasts */
+}
+
+/* Dark mode toast overrides */
+.dark :root {
+  --toastify-color-success: #FCF8E3; /* Yellow for success in dark mode */
+  --toastify-color-error: #FF6B6B;
+  --toastify-color-info: #A8A0C7;
+  --toastify-text-color-light: #37314D; /* Purple text on toasts */
+}

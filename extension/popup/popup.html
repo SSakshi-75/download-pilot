@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Video Downloader</title>
+  <link rel="stylesheet" href="../styles/popup.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header>
+      <div class="logo">
+        <h2>Smart Video Downloader</h2>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="queue">Queue</button>
+        <button class="tab-btn" data-tab="history">History</button>
+      </div>
+    </header>
+    
+    <main>
+      <section id="queue" class="tab-content active">
+        <div id="queue-list" class="list-container">
+          <p class="empty-msg">No active downloads.</p>
+        </div>
+      </section>
+
+      <section id="history" class="tab-content">
+        <div id="history-list" class="list-container">
+          <p class="empty-msg">No download history.</p>
+        </div>
+      </section>
+    </main>
+    
+    <footer>
+      <button id="options-btn" class="icon-btn">Settings</button>
+    </footer>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

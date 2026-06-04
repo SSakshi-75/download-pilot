@@ -1,0 +1,16 @@
+{
+  "name": "extension",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node -e \"console.log('\\n\\n========================================\\n\\n[INFO] This is a Vanilla JS extension!\\n\\nYou do NOT need to run \\'npm run dev\\'.\\n\\nTo use it:\\n1. Open Google Chrome\\n2. Go to chrome://extensions/\\n3. Turn on \\'Developer mode\\'\\n4. Click \\'Load unpacked\\' and select this folder.\\n\\n========================================\\n\\n')\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "puppeteer": "^25.1.0"
+  }
+}
