@@ -44,6 +44,8 @@ const Register = () => {
               onChange={(e) => setName(e.target.value)}
               required
               autoComplete="off"
+              pattern="[A-Za-z\s]+"
+              title="Name must contain only letters and spaces."
             />
           </div>
           <div className="space-y-1">
@@ -52,9 +54,17 @@ const Register = () => {
               type="text" 
               className="w-full px-4 py-3 bg-brand-bg/80 dark:bg-zinc-950/50 border border-brand-border-light dark:border-zinc-800 text-brand-purple dark:text-white rounded-2xl focus:outline-none focus:ring-4 focus:ring-brand-purple-light/30 dark:focus:ring-zinc-700 focus:border-brand-purple dark:focus:border-zinc-600 transition-all shadow-inner text-base"
               value={contact}
-              onChange={(e) => setContact(e.target.value)}
+              onChange={(e) => {
+                const val = e.target.value;
+                if (/^\d*$/.test(val) && val.length <= 10) {
+                  setContact(val);
+                }
+              }}
               required
               autoComplete="off"
+              pattern="\d+"
+              maxLength="10"
+              title="Contact must contain only numbers (up to 10 digits)."
             />
           </div>
           <div className="space-y-1">
@@ -66,6 +76,9 @@ const Register = () => {
               onChange={(e) => setPassword(e.target.value)}
               required
               autoComplete="new-password"
+              minLength="6"
+              maxLength="16"
+              title="Password must be between 6 and 16 characters."
             />
           </div>
           <button 
