@@ -9,7 +9,8 @@ import os from 'os';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const ytDlpPath = path.join(__dirname, '../../bin/yt-dlp.exe');
+const ytDlpExecutable = os.platform() === 'win32' ? 'yt-dlp.exe' : 'yt-dlp';
+const ytDlpPath = path.join(__dirname, '../../bin', ytDlpExecutable);
 
 export const createDownload = async (req, res) => {
   try {

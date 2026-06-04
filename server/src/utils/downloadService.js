@@ -20,7 +20,8 @@ export const downloadFileStream = async (url, onProgress, options = {}) => {
     let uniqueFilename = options.filename || `${crypto.randomUUID()}.mp4`;
     const filePath = path.join(uploadsDir, uniqueFilename);
 
-    const ytDlpPath = path.join(__dirname, '../../bin/yt-dlp.exe');
+    const ytDlpExecutable = os.platform() === 'win32' ? 'yt-dlp.exe' : 'yt-dlp';
+    const ytDlpPath = path.join(__dirname, '../../bin', ytDlpExecutable);
 
     return new Promise((resolve, reject) => {
       if (options.quality === 'audio') {
