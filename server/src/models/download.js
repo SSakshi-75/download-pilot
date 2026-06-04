@@ -2,11 +2,6 @@ import mongoose from 'mongoose';
 
 const downloadSchema = new mongoose.Schema(
   {
-    userId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'User',
-      required: true,
-    },
     url: {
       type: String,
       required: true,
@@ -79,8 +74,7 @@ const downloadSchema = new mongoose.Schema(
 );
 
 // Add compound indexes for faster sorting and filtering
-downloadSchema.index({ userId: 1, createdAt: -1 });
-downloadSchema.index({ userId: 1, status: 1 });
+downloadSchema.index({ createdAt: -1 });
 downloadSchema.index({ status: 1 });
 
 const Download = mongoose.model('Download', downloadSchema);

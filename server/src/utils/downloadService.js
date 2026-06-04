@@ -29,26 +29,29 @@ export const downloadFileStream = async (url, onProgress, options = {}) => {
       const updatedFilePath = path.join(uploadsDir, uniqueFilename);
       const ffmpegPath = ffmpeg;
       
-      const args = ['--newline', '-N', '8', '-o', updatedFilePath, '--ffmpeg-location', ffmpegPath];
+      const args = ['--newline', '-N', '8', '--force-ipv4', '--no-playlist', '-o', updatedFilePath, '--ffmpeg-location', ffmpegPath, '--merge-output-format', 'mp4'];
 
       if (options.quality === '1440p' || options.quality === '1440p_premium') {
-        args.push('-f', 'bestvideo[height<=1440]+bestaudio/best[height<=1440]');
+        args.push('-f', 'bestvideo[ext=mp4][height<=1440]+bestaudio[ext=m4a]/best[height<=1440]');
       } else if (options.quality === '1080p_premium') {
-        args.push('-f', 'bestvideo[height<=1080][fps>30]+bestaudio/bestvideo[height<=1080]+bestaudio/best');
+        args.push('-f', 'bestvideo[ext=mp4][height<=1080][fps>30]+bestaudio[ext=m4a]/bestvideo[ext=mp4][height<=1080]+bestaudio[ext=m4a]/best');
       } else if (options.quality === '1080p') {
-        args.push('-f', 'bestvideo[height<=1080]+bestaudio/best[height<=1080]');
+        args.push('-f', 'bestvideo[ext=mp4][height<=1080]+bestaudio[ext=m4a]/best[height<=1080]');
       } else if (options.quality === '720p') {
-        args.push('-f', 'bestvideo[height<=720]+bestaudio/best[height<=720]');
+        args.push('-f', 'bestvideo[ext=mp4][height<=720]+bestaudio[ext=m4a]/best[height<=720]');
       } else if (options.quality === '480p') {
-        args.push('-f', 'bestvideo[height<=480]+bestaudio/best[height<=480]');
+        args.push('-f', 'bestvideo[ext=mp4][height<=480]+bestaudio[ext=m4a]/best[height<=480]');
       } else if (options.quality === '360p') {
-        args.push('-f', 'bestvideo[height<=360]+bestaudio/best[height<=360]');
+        args.push('-f', 'bestvideo[ext=mp4][height<=360]+bestaudio[ext=m4a]/best[height<=360]');
       } else if (options.quality === '240p') {
-        args.push('-f', 'bestvideo[height<=240]+bestaudio/best[height<=240]');
+        args.push('-f', 'bestvideo[ext=mp4][height<=240]+bestaudio[ext=m4a]/best[height<=240]');
       } else if (options.quality === '144p') {
-        args.push('-f', 'bestvideo[height<=144]+bestaudio/best[height<=144]');
+        args.push('-f', 'bestvideo[ext=mp4][height<=144]+bestaudio[ext=m4a]/best[height<=144]');
       } else if (options.quality === 'audio') {
         args.push('-f', 'bestaudio/best', '--extract-audio', '--audio-format', 'mp3');
+      } else {
+        // Default / auto
+        args.push('-f', 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best');
       }
 
       args.push(url);

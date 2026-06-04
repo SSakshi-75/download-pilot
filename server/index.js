@@ -6,7 +6,6 @@
     import Db from "./src/database/Db.js";
     import cors from "cors";
     import morgan from "morgan";
-    import authRoutes from "./src/routes/authRoutes.js";
     import downloadRoutes from "./src/routes/downloadRoutes.js";
     import extensionRoutes from "./src/routes/extensionRoutes.js";
     import cluster from "cluster";
@@ -49,7 +48,6 @@
     app.use(morgan("dev"));
 
     // Routes
-    app.use("/api/auth", authRoutes);
     app.use("/api/download", downloadRoutes);
     app.use('/api/extension', extensionRoutes);
 

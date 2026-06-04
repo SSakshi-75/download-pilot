@@ -42,7 +42,7 @@ export const createDownload = async (req, res) => {
       // ignore invalid URLs for now, let play.validate handle it
     }
 
-    const userId = req.user._id;
+    // User tracking removed
 
     let filename = 'downloaded_video.mp4';
     let detectedFileSize = 0;
@@ -50,7 +50,7 @@ export const createDownload = async (req, res) => {
     let resumable = true; // Enabled yt-dlp native resume support
 
     try {
-      const yt = spawnSync(ytDlpPath, ['--dump-json', normalizedUrl], { encoding: 'utf-8' });
+      const yt = spawnSync(ytDlpPath, ['--dump-json', '--force-ipv4', '--no-playlist', normalizedUrl], { encoding: 'utf-8' });
       
       if (yt.status !== 0) {
         return res.status(400).json({ message: 'Failed to fetch video info. Ensure URL is correct and public.' });
@@ -84,7 +84,6 @@ export const createDownload = async (req, res) => {
     }
 
     const newDownload = new Download({
-      userId,
       url: normalizedUrl,
       filename,
       fileSize: detectedFileSize,
@@ -161,13 +160,12 @@ export const cancelDownload = async (req, res) => {
 
 export const getDownloads = async (req, res) => {
   try {
-    const userId = req.user._id;
     const page = parseInt(req.query.page, 10) || 1;
     const limit = parseInt(req.query.limit, 10) || 10;
     const type = req.query.type;
     const skip = (page - 1) * limit;
 
-    let query = { userId };
+    let query = {};
     
     // Only hide history items if this is a request from the History page
     if (type === 'history') {
@@ -198,10 +196,8 @@ export const getDownloads = async (req, res) => {
 
 export const clearHistory = async (req, res) => {
   try {
-    const userId = req.user._id;
     // Instead of deleting, we just hide them from history
     await Download.updateMany({ 
-      userId, 
       status: { $in: ['completed', 'failed', 'cancelled'] } 
     }, {
       $set: { hiddenFromHistory: true }
@@ -216,9 +212,8 @@ export const clearHistory = async (req, res) => {
 export const deleteDownload = async (req, res) => {
   try {
     const { id } = req.params;
-    const userId = req.user._id;
 
-    const download = await Download.findOne({ _id: id, userId });
+    const download = await Download.findOne({ _id: id });
     
     if (!download) {
       return res.status(404).json({ message: 'Download not found' });
@@ -245,9 +240,8 @@ export const deleteDownload = async (req, res) => {
 export const openDownloadFolder = async (req, res) => {
   try {
     const { id } = req.params;
-    const userId = req.user._id;
 
-    const download = await Download.findOne({ _id: id, userId });
+    const download = await Download.findOne({ _id: id });
     
     if (!download) {
       return res.status(404).json({ message: 'Download not found' });

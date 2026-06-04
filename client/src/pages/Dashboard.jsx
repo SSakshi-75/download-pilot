@@ -1,13 +1,10 @@
-import React, { useContext, useState } from 'react';
-import { AuthContext } from '../context/AuthContext';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/apiClient';
 import Layout from '../components/Layout';
-import Loader from '../components/Loader';
 import { toast } from 'react-toastify';
 
 const Dashboard = () => {
-  const { user } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const [url, setUrl] = useState('');
@@ -42,8 +39,7 @@ const Dashboard = () => {
 
   return (
     <Layout>
-      {user ? (
-        <div className="max-w-3xl mx-auto mt-6 sm:mt-10 p-6 bg-brand-card dark:bg-zinc-900 border border-brand-border dark:border-zinc-700/50 rounded-3xl shadow-xl">
+      <div className="max-w-3xl mx-auto mt-6 sm:mt-10 p-6 bg-brand-card dark:bg-zinc-900 border border-brand-border dark:border-zinc-700/50 rounded-3xl shadow-xl">
           <h3 className="text-xl font-bold text-brand-purple dark:text-zinc-100 mb-4">Add New Download</h3>
           <form onSubmit={handleDownloadSubmit} className="flex flex-col sm:flex-row gap-3">
             <input 
@@ -93,12 +89,7 @@ const Dashboard = () => {
               ) : 'Download'}
             </button>
           </form>
-        </div>
-      ) : (
-        <div className="bg-brand-card dark:bg-zinc-900 p-6 rounded-3xl shadow-xl border border-brand-border-light dark:border-zinc-800 transition-colors h-64 flex items-center justify-center">
-          <Loader message="Loading user data..." />
-        </div>
-      )}
+      </div>
     </Layout>
   );
 };

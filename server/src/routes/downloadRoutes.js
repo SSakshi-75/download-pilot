@@ -9,12 +9,8 @@ import {
   deleteDownload,
   openDownloadFolder
 } from '../controller/downloadController.js';
-import { protect } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
-
-// Protect all download routes with auth middleware
-router.use(protect);
 
 // POST /api/download - Create a new download record
 router.post('/', createDownload);

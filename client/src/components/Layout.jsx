@@ -1,30 +1,15 @@
 import React, { useState, useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { AuthContext } from '../context/AuthContext';
 import { ThemeContext } from '../context/ThemeContext';
-import ConfirmModal from './ConfirmModal';
 import { toast } from 'react-toastify';
 
 const Layout = ({ children }) => {
-  const { user, logout } = useContext(AuthContext);
   const { darkMode, toggleDarkMode } = useContext(ThemeContext);
   const navigate = useNavigate();
-  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
-
-  const handleLogoutClick = () => {
-    setIsLogoutModalOpen(true);
-  };
-
-  const confirmLogout = () => {
-    setIsLogoutModalOpen(false);
-    logout();
-    toast.info("You have been logged out.");
-    navigate('/login');
-  };
 
   return (
     <div className="min-h-screen bg-brand-bg dark:bg-zinc-950 text-brand-purple dark:text-white transition-colors duration-200">
@@ -50,50 +35,28 @@ const Layout = ({ children }) => {
               <svg className="w-5 h-5 text-brand-purple" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
             )}
           </button>
-          
-          {user && (
-            <button onClick={handleLogoutClick} className="hidden sm:block text-sm bg-brand-orange hover:bg-orange-600 text-white px-4 py-2 rounded-xl transition-all font-bold shadow-md hover:shadow-lg">
-              Logout
-            </button>
-          )}
-
           {/* Mobile Menu Toggle Button */}
-          {user && (
-            <button onClick={toggleMobileMenu} className="md:hidden p-2 rounded-full hover:bg-brand-border dark:hover:bg-zinc-800 transition-colors text-brand-purple dark:text-white">
-              {isMobileMenuOpen ? (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-              ) : (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-              )}
-            </button>
-          )}
+          <button onClick={toggleMobileMenu} className="md:hidden p-2 rounded-full hover:bg-brand-border dark:hover:bg-zinc-800 transition-colors text-brand-purple dark:text-white">
+            {isMobileMenuOpen ? (
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            ) : (
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            )}
+          </button>
         </div>
       </nav>
 
       {/* Mobile Dropdown Menu */}
-      {isMobileMenuOpen && user && (
+      {isMobileMenuOpen && (
         <div className="md:hidden bg-brand-card dark:bg-zinc-900 border-b border-brand-border dark:border-zinc-800 px-4 py-4 space-y-4 shadow-lg absolute w-full z-50 transition-all duration-300">
           <Link to="/dashboard" onClick={closeMobileMenu} className="block text-brand-purple dark:text-zinc-100 hover:text-brand-purple-hover font-bold text-lg">Dashboard</Link>
           <Link to="/downloads" onClick={closeMobileMenu} className="block text-brand-purple dark:text-zinc-100 hover:text-brand-purple-hover font-bold text-lg">Downloads</Link>
           <Link to="/history" onClick={closeMobileMenu} className="block text-brand-purple dark:text-zinc-100 hover:text-brand-purple-hover font-bold text-lg">History</Link>
-          <button onClick={() => { handleLogoutClick(); closeMobileMenu(); }} className="block w-full text-left text-brand-orange font-bold text-lg">
-            Logout
-          </button>
         </div>
       )}
       <div className="p-4 sm:p-6 max-w-5xl mx-auto mt-2">
         {children}
       </div>
-
-      <ConfirmModal 
-        isOpen={isLogoutModalOpen}
-        title="Log Out"
-        message="Are you sure you want to log out of your account?"
-        confirmText="Log Out"
-        onConfirm={confirmLogout}
-        onCancel={() => setIsLogoutModalOpen(false)}
-        isDestructive={true}
-      />
     </div>
   );
 };

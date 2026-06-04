@@ -17,7 +17,6 @@ export const captureLink = async (req, res) => {
       return res.status(400).json({ message: 'Invalid URL format provided by extension' });
     }
 
-    const userId = req.user._id;
     const filename = url.split('/').pop() || 'extension_download';
 
     // Attempt to detect size via HEAD request
@@ -35,7 +34,6 @@ export const captureLink = async (req, res) => {
     }
 
     const newDownload = new Download({
-      userId,
       url,
       filename,
       fileSize: detectedFileSize,
